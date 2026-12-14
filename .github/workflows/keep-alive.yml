@@ -1,0 +1,17 @@
+name: Keep Render Alive 24/7
+
+on:
+  schedule:
+    # Every 10 minutes, 24 hours a day, 7 days a week (unlimited free minutes on public repo)
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping Render /api/health
+        run: |
+          BODY=$(curl -fsS --retry 2 --retry-delay 5 --max-time 55 https://music2-classroom-nikhomwit.onrender.com/api/health)
+          echo "Health response: $BODY"
